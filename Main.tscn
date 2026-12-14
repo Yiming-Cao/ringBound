@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://beg4cyfyopprn"]
+[gd_scene load_steps=2 format=3 uid="uid://beg4cyfyopprn"]
 
 [ext_resource type="Script" uid="uid://b0trf3rjuaha2" path="res://Main.gd" id="1_main"]
 
@@ -10,3 +10,127 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_main")
+
+[node name="HomePage" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Content" type="VBoxContainer" parent="HomePage"]
+layout_mode = 2
+theme_override_constants/separation = 12
+custom_minimum_size = Vector2(320, 0)
+
+[node name="TitleLabel" type="Label" parent="HomePage/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "RING-BOUND"
+horizontal_alignment = 1
+
+[node name="StartButton" type="Button" parent="HomePage/Content"]
+custom_minimum_size = Vector2(280, 44)
+layout_mode = 2
+text = "Start"
+
+[node name="GamePage" type="CenterContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Content" type="VBoxContainer" parent="GamePage"]
+layout_mode = 2
+theme_override_constants/separation = 12
+custom_minimum_size = Vector2(320, 0)
+
+[node name="TitleLabel" type="Label" parent="GamePage/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Prototype"
+horizontal_alignment = 1
+
+[node name="HelpLabel" type="Label" parent="GamePage/Content"]
+layout_mode = 2
+text = "Preview the win and lose screens:"
+horizontal_alignment = 1
+
+[node name="PreviewWinButton" type="Button" parent="GamePage/Content"]
+custom_minimum_size = Vector2(280, 44)
+layout_mode = 2
+text = "Preview Win Screen"
+
+[node name="PreviewLoseButton" type="Button" parent="GamePage/Content"]
+custom_minimum_size = Vector2(280, 44)
+layout_mode = 2
+text = "Preview Lose Screen"
+
+[node name="BackButton" type="Button" parent="GamePage/Content"]
+custom_minimum_size = Vector2(280, 44)
+layout_mode = 2
+text = "Back to Home"
+
+[node name="WinPage" type="CenterContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Content" type="VBoxContainer" parent="WinPage"]
+layout_mode = 2
+theme_override_constants/separation = 12
+custom_minimum_size = Vector2(320, 0)
+
+[node name="TitleLabel" type="Label" parent="WinPage/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "You Win!"
+horizontal_alignment = 1
+
+[node name="MessageLabel" type="Label" parent="WinPage/Content"]
+layout_mode = 2
+text = "The enemy has been defeated."
+horizontal_alignment = 1
+
+[node name="BackButton" type="Button" parent="WinPage/Content"]
+custom_minimum_size = Vector2(280, 44)
+layout_mode = 2
+text = "Back to Prototype"
+
+[node name="LosePage" type="CenterContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Content" type="VBoxContainer" parent="LosePage"]
+layout_mode = 2
+theme_override_constants/separation = 12
+custom_minimum_size = Vector2(320, 0)
+
+[node name="TitleLabel" type="Label" parent="LosePage/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "You Lose"
+horizontal_alignment = 1
+
+[node name="MessageLabel" type="Label" parent="LosePage/Content"]
+layout_mode = 2
+text = "The player has been defeated."
+horizontal_alignment = 1
+
+[node name="BackButton" type="Button" parent="LosePage/Content"]
+custom_minimum_size = Vector2(280, 44)
+layout_mode = 2
+text = "Back to Prototype"
