@@ -1,55 +1,71 @@
 extends Control
 
-var home_page: CenterContainer
-var game_page: CenterContainer
+## Pas deze beginwaarden aan in de Inspector om het gevecht te balanceren.
+@export var starting_player_health: int = 30
+@export var starting_enemy_health: int = 30
+@export var damage_per_action: int = 10
+
+@onready var home_page: Control = $HomePage
+@onready var game_page: Control = $GamePage
+@onready var win_page: Control = $WinPage
+@onready var lose_page: Control = $LosePage
+@onready var player_health_label: Label = $GamePage/Content/PlayerHealthLabel
+@onready var enemy_health_label: Label = $GamePage/Content/EnemyHealthLabel
+
+var player_health: int
+var enemy_health: int
+var combat_over: bool = false
 
 func _ready() -> void:
-	home_page = _new_page()
-	game_page = _new_page()
+	$HomePage/Content/StartButton.pressed.connect(_start_combat)
+	$GamePage/Content/AttackButton.pressed.connect(_attack_enemy)
+	$GamePage/Content/EnemyAttackButton.pressed.connect(_enemy_attacks)
+	$GamePage/Content/BackButton.pressed.connect(_show_home)
+	$WinPage/Content/RestartButton.pressed.connect(_start_combat)
+	$LosePage/Content/RestartButton.pressed.connect(_start_combat)
+	$WinPage/Content/HomeButton.pressed.connect(_show_home)
+	$LosePage/Content/HomeButton.pressed.connect(_show_home)
+	_reset_combat()
+	_show_page(home_page)
 
-	var content := VBoxContainer.new()
-	content.add_theme_constant_override("separation", 16)
-	var home_content := _new_content(home_page)
-	_add_label(home_content, "RING-BOUND", 32)
-	_add_button(home_content, "Start", Callable(self, "_show_game"))
+func _start_combat() -> void:
+	_reset_combat()
+	_show_page(game_page)
 
-	var game_content := _new_content(game_page)
-	_add_label(game_content, "Prototype", 28)
-	_add_label(game_content, "Add your game here.")
-	_add_button(game_content, "Back", Callable(self, "_show_home"))
+func _reset_combat() -> void:
+	player_health = starting_player_health
+	enemy_health = starting_enemy_health
+	combat_over = false
+	_update_health_labels()
 
-	_show_home()
+func _attack_enemy() -> void:
+	if combat_over:
+		return
+	enemy_health = maxi(0, enemy_health - damage_per_action)
+	_update_health_labels()
+	if enemy_health == 0:
+		_end_combat(true)
 
-func _new_page() -> CenterContainer:
-	var page := CenterContainer.new()
-	page.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(page)
-	return page
+func _enemy_attacks() -> void:
+	if combat_over:
+		return
+	player_health = maxi(0, player_health - damage_per_action)
+	_update_health_labels()
+	if player_health == 0:
+		_end_combat(false)
 
-func _new_content(page: CenterContainer) -> VBoxContainer:
-	var content := VBoxContainer.new()
-	content.add_theme_constant_override("separation", 12)
-	content.custom_minimum_size.x = 320
-	page.add_child(content)
-	return content
+func _update_health_labels() -> void:
+	player_health_label.text = "Speler: %d / %d HP" % [player_health, starting_player_health]
+	enemy_health_label.text = "Vijand: %d / %d HP" % [enemy_health, starting_enemy_health]
 
-func _add_label(content: VBoxContainer, text: String, size: int = 20) -> void:
-	var label := Label.new()
-	label.text = text
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.add_theme_font_size_override("font_size", size)
-	content.add_child(label)
-
-func _add_button(content: VBoxContainer, text: String, action: Callable) -> void:
-	var button := Button.new()
-	button.text = text
-	button.pressed.connect(action)
-	content.add_child(button)
+func _end_combat(player_won: bool) -> void:
+	combat_over = true
+	_show_page(win_page if player_won else lose_page)
 
 func _show_home() -> void:
-	home_page.visible = true
-	game_page.visible = false
+	combat_over = true
+	_show_page(home_page)
 
-func _show_game() -> void:
-	home_page.visible = false
-	game_page.visible = true
+func _show_page(page_to_show: Control) -> void:
+	for page in [home_page, game_page, win_page, lose_page]:
+		page.visible = page == page_to_show
