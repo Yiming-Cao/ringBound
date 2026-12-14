@@ -1,5 +1,7 @@
 extends Control
 
+const AttackRing = preload("res://AttackRing.gd")
+
 enum Relic { NONE, LIFE, FIRE, STONE }
 
 ## Pas deze beginwaarden aan in de Inspector om het gevecht te balanceren.
@@ -15,12 +17,13 @@ enum Relic { NONE, LIFE, FIRE, STONE }
 @onready var player_health_label: Label = $GamePage/Content/PlayerHealthLabel
 @onready var enemy_health_label: Label = $GamePage/Content/EnemyHealthLabel
 @onready var relic_label: Label = $GamePage/Content/RelicLabel
-@onready var attack_button: Button = $GamePage/Content/AttackButton
+@onready var attack_rings: HBoxContainer = $GamePage/Content/AttackRings
+@onready var burn_label: Label = $GamePage/Content/BurnLabel
 @onready var enemy_attack_button: Button = $GamePage/Content/EnemyAttackButton
 
 var selected_relic: Relic = Relic.NONE
 var max_player_health: int
-var player_damage: int
+var enemy_burn: int
 var enemy_damage: int
 var player_health: int
 var enemy_health: int
@@ -32,7 +35,8 @@ func _ready() -> void:
 	$RelicSelection/Content/FireButton.pressed.connect(_start_combat.bind(Relic.FIRE))
 	$RelicSelection/Content/StoneButton.pressed.connect(_start_combat.bind(Relic.STONE))
 	$RelicSelection/Content/HomeButton.pressed.connect(_show_home)
-	attack_button.pressed.connect(_attack_enemy)
+	for ring: AttackRing in attack_rings.get_children():
+		ring.pressed.connect(_attack_enemy.bind(ring))
 	enemy_attack_button.pressed.connect(_enemy_attacks)
 	$GamePage/Content/BackButton.pressed.connect(_show_home)
 	$WinPage/Content/RestartButton.pressed.connect(_choose_relic)
@@ -51,14 +55,15 @@ func _start_combat(relic: Relic) -> void:
 	selected_relic = relic
 	# Begin elk gevecht met de basiswaarden, zodat bonussen niet stapelen.
 	max_player_health = starting_player_health
-	player_damage = damage_per_action
+	var damage_bonus := 0
+	enemy_burn = 0
 	enemy_damage = damage_per_action
 	match selected_relic:
 		Relic.LIFE:
 			max_player_health += 5
 			relic_label.text = "Levenssteen (+5 maximale HP)"
 		Relic.FIRE:
-			player_damage += 5
+			damage_bonus = 5
 			relic_label.text = "Vuurkern (+5 schade per aanval)"
 		Relic.STONE:
 			enemy_damage = maxi(0, enemy_damage - 2)
@@ -67,15 +72,17 @@ func _start_combat(relic: Relic) -> void:
 	player_health = max_player_health
 	enemy_health = starting_enemy_health
 	combat_over = false
-	attack_button.text = "Val de vijand aan (-%d HP)" % player_damage
+	for ring: AttackRing in attack_rings.get_children():
+		ring.set_damage_bonus(damage_bonus)
 	enemy_attack_button.text = "Laat de vijand aanvallen (-%d HP)" % enemy_damage
 	_update_health_labels()
 	_show_page(game_page)
 
-func _attack_enemy() -> void:
+func _attack_enemy(ring: AttackRing) -> void:
 	if combat_over:
 		return
-	enemy_health = maxi(0, enemy_health - player_damage)
+	enemy_health = maxi(0, enemy_health - ring.damage)
+	enemy_burn += ring.burn_stacks
 	_update_health_labels()
 	if enemy_health == 0:
 		_end_combat(true)
@@ -91,6 +98,7 @@ func _enemy_attacks() -> void:
 func _update_health_labels() -> void:
 	player_health_label.text = "Speler: %d / %d HP" % [player_health, max_player_health]
 	enemy_health_label.text = "Vijand: %d / %d HP" % [enemy_health, starting_enemy_health]
+	burn_label.text = "Burn op de vijand: %d" % enemy_burn
 
 func _end_combat(player_won: bool) -> void:
 	combat_over = true

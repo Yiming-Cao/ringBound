@@ -1,0 +1,32 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://AttackRing.gd" id="1"]
+
+[node name="AttackRings" type="HBoxContainer"]
+theme_override_constants/separation = 10
+
+[node name="BasicAttack" type="Button" parent="."]
+custom_minimum_size = Vector2(140, 88)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Basisaanval"
+script = ExtResource("1")
+base_damage = 6
+
+[node name="BasicFire" type="Button" parent="."]
+custom_minimum_size = Vector2(140, 88)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Basisvuur"
+script = ExtResource("1")
+base_damage = 6
+burn_stacks = 1
+
+[node name="Fireball" type="Button" parent="."]
+custom_minimum_size = Vector2(140, 88)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Vuurbal"
+script = ExtResource("1")
+base_damage = 9
+burn_stacks = 2
