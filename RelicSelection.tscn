@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[node name="RelicSelection" type="CenterContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Content" type="VBoxContainer" parent="."]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Kies een relic"
+horizontal_alignment = 1
+
+[node name="HintLabel" type="Label" parent="Content"]
+layout_mode = 2
+text = "Kies er één om het gevecht te starten."
+horizontal_alignment = 1
+
+[node name="LifeButton" type="Button" parent="Content"]
+custom_minimum_size = Vector2(0, 62)
+layout_mode = 2
+text = "Levenssteen\n+5 maximale HP"
+
+[node name="FireButton" type="Button" parent="Content"]
+custom_minimum_size = Vector2(0, 62)
+layout_mode = 2
+text = "Vuurkern\n+5 schade per aanval"
+
+[node name="StoneButton" type="Button" parent="Content"]
+custom_minimum_size = Vector2(0, 62)
+layout_mode = 2
+text = "Stenen huid\n2 minder schade per vijandelijke aanval"
+
+[node name="HomeButton" type="Button" parent="Content"]
+custom_minimum_size = Vector2(260, 42)
+layout_mode = 2
+text = "Home"
